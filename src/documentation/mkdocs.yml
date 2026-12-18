@@ -6,12 +6,12 @@ edit_uri: 'edit/main/src/documentation/docs/'
 site_description: pseudify
 site_author: waldhacker UG (haftungsbeschränkt)
 copyright: waldhacker UG (haftungsbeschränkt)
-site_dir: '../public/docs/2.0/'
+site_dir: '../public/docs/2.1/'
 theme:
     name: readthedocs
     locale: en
     #logo: '/assets/img/Logo.svg'
-    current_version: 2.0
+    current_version: 2.1
     navigation_depth: 6
 markdown_extensions:
     - admonition

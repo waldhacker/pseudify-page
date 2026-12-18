@@ -1,7 +1,7 @@
 <!DOCTYPE html><html class="writer-html5" lang="en"><head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="author" content="waldhacker UG (haftungsbeschränkt)"><link rel="canonical" href="https://www.pseudify.me/docs/current/setup/configuration/">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="author" content="waldhacker UG (haftungsbeschränkt)"><link rel="canonical" href="https://www.pseudify.me/docs/2.0/setup/configuration/">
       <link rel="shortcut icon" href="../../img/favicon.ico">
     <title>Configuration - pseudify.me</title>
     <link rel="stylesheet" href="../../css/theme.css">
@@ -12,7 +12,7 @@
         // Current page data
         var mkdocs_page_name = "Configuration";
         var mkdocs_page_input_path = "setup/configuration.md";
-        var mkdocs_page_url = "/docs/current/setup/configuration/";
+        var mkdocs_page_url = "/docs/2.0/setup/configuration/";
       </script>
     
     <!--[if lt IE 9]>
@@ -482,7 +482,7 @@ The option <code>PSEUDIFY_DATABASE_HOST</code> in the install package file <a hr
 </div>
 <p>Then run pseudify like:</p>
 <pre class="highlight"><code class="language-shell">$ docker run --rm -it --add-host=host.docker.internal:host-gateway -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:debug:table_schema</code></pre>
+    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:debug:table_schema</code></pre>
 <h4 id="pseudify-is-running-using-docker-compose-analyze-setup">pseudify is running using docker compose (<code>analyze setup</code>)</h4>
 <p>Add the OPTION <code>extra_hosts: ['host.docker.internal:host-gateway']</code> in the install package file <a href="https://github.com/waldhacker/pseudify-ai/blob/2.0.0/docker-compose.yml">docker-compose.yml</a> like:</p>
 <pre class="highlight"><code class="language-yaml">services:
@@ -515,7 +515,7 @@ Therefore the option <code>PSEUDIFY_DATABASE_HOST</code> in the install package 
     mariadb:10.11</code></pre>
 <p>Then run pseudify like:</p>
 <pre class="highlight"><code class="language-shell">$ docker run --rm -it --add-host=host.docker.internal:host-gateway -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:debug:table_schema</code></pre>
+    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:debug:table_schema</code></pre>
 <h4 id="pseudify-is-running-using-docker-compose-analyze-setup_1">pseudify is running using docker compose (<code>analyze setup</code>)</h4>
 <p>You can use the install package file <a href="https://github.com/waldhacker/pseudify-ai/blob/2.0.0/docker-compose.database.yml">docker-compose.database.yml</a> and adapt it to your needs.<br>
 The option <code>PSEUDIFY_DATABASE_HOST</code> in the install package file <a href="https://github.com/waldhacker/pseudify-ai/blob/2.0.0/userdata/.env">userdata/.env</a> must be set to database <a href="https://github.com/waldhacker/pseudify-ai/blob/2.0.0/docker-compose.database.yml#L7">service name</a> like <code>mariadb_10_11</code>.   </p>

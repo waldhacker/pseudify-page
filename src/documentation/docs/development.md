@@ -16,8 +16,9 @@ $ ddev launch
 ### Building the website
 
 ```shell
-# 1.0 = current version
-$ ddev exec ../build/build.sh 1.0
+# 2.1 = current docs version (writes to docs/2.1/, symlink docs/current → 2.1;
+# historical docs/2.0/ and docs/0.1/ stay as frozen URL trees)
+$ ddev exec ../build/build.sh 2.1
 ```
 
 ## Core
