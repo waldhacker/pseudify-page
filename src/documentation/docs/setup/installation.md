@@ -31,7 +31,7 @@ Now you can test whether pseudify is running correctly:
 
 ```shell
 $ docker run --rm -it -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:information
+    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:information
 ```
 
 If you need to know how to manage database access look at the [configuration](configuration.md#manage-database-access) chapter.

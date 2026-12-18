@@ -446,7 +446,7 @@ An analyze can be executed with the command `pseudify:analyse <profile-name>`.
 
 ```shell
 $ docker run --rm -it -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:analyze test-profile
+    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:analyze test-profile
 ```
 
 !!! warning
@@ -465,7 +465,7 @@ To do this, the command `pseudify:analyse` can be called with the parameter `--v
 
 ```shell
 $ docker run --rm -it -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:analyze <profil-name> --verbose
+    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:analyze <profil-name> --verbose
 ```
 
 Now the source data is listed in the column `source` like `1321:57fc:460b:d4d0:d83f:c200:4b:f1c8`.  
@@ -502,7 +502,7 @@ That's it.
 
 ```shell
 $ docker run --rm -it -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:pseudonymize test-profile
+    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:pseudonymize test-profile
 ```
 
 #### Dry run
@@ -524,8 +524,10 @@ If your database is very large, you can speed up the pseudonymization process by
 
 ```shell
 $ docker run --rm -it -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:pseudonymize test-profile --parallel
+    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:pseudonymize test-profile --parallel
 ```
+
+Parallel execution is not supported on SQLite. The CLI refuses `--parallel` there, and the Analyze GUI starts SQLite pseudonymization without parallel flags.
 
 It is not possible to say in general whether serial or parallel processing is faster. You have to try it out.
 Parallel processing can be configured with 2 parameters:
@@ -535,5 +537,5 @@ Parallel processing can be configured with 2 parameters:
 
 ```shell
 $ docker run --rm -it -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:pseudonymize test-profile --parallel --concurrency 10 --items-per-process  5000
+    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:pseudonymize test-profile --parallel --concurrency 10 --items-per-process  5000
 ```

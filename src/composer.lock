@@ -8433,7 +8433,7 @@
     },
     "platform-dev": {},
     "platform-overrides": {
-        "php": "8.3.36"
+        "php": "8.3.37"
     },
     "plugin-api-version": "2.9.0"
 }

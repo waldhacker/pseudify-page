@@ -519,7 +519,7 @@ Pseudify deletes this file after an analysis, but things can be wrong. You shoul
 <h3 id="using-the-commandline_1">Using the commandline</h3>
 <p>An analyze can be executed with the command <code>pseudify:analyse &lt;profile-name&gt;</code>.</p>
 <pre class="highlight"><code class="language-shell">$ docker run --rm -it -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:analyze test-profile</code></pre>
+    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:analyze test-profile</code></pre>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>In order to be able to analyze the database data fast, pseudify writes database content to the file system path <code>userdata/var/cache/pseudify/database/</code>.<br>
@@ -533,7 +533,7 @@ If you were not previously aware that certain source data can be found in a data
 <p>For debugging or refining the analysis, it may be useful to see what data pseudify found in the database data.<br>
 To do this, the command <code>pseudify:analyse</code> can be called with the parameter <code>--verbose</code>:</p>
 <pre class="highlight"><code class="language-shell">$ docker run --rm -it -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:analyze &lt;profil-name&gt; --verbose</code></pre>
+    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:analyze &lt;profil-name&gt; --verbose</code></pre>
 <p>Now the source data is listed in the column <code>source</code> like <code>1321:57fc:460b:d4d0:d83f:c200:4b:f1c8</code>.<br>
 The column <code>example</code> contains the finding like '...ip";s:37:"<code>1321:57fc:460b:d4d0:d83f:c200:4b:f1c8</code>";}";}s:4:...'.<br>
 The number of characters that are output before and after the finding can be defined with the <a href="#data-frame-cutting-length"><code>Data frame cutting length</code></a> option.<br>
@@ -562,7 +562,7 @@ Pseudify deletes this file after an pseudonymization, but things can be wrong. Y
 After the pseudonymization, the word <code>done</code> is displayed.<br>
 That's it.</p>
 <pre class="highlight"><code class="language-shell">$ docker run --rm -it -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:pseudonymize test-profile</code></pre>
+    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:pseudonymize test-profile</code></pre>
 <h4 id="dry-run">Dry run</h4>
 <p>You can test your pseudonymization without overwriting the data in the database. With the parameter <code>--dry-run</code> all SQL statements are logged to the file <code>userdata/var/log/pseudify_dry_run.log</code> that pseudify would execute.  </p>
 <div class="admonition note">
@@ -578,7 +578,8 @@ However, <code>--dry-run</code> additionally lists the name of the <a href="http
 <h5 id="parallel-execution">Parallel execution</h5>
 <p>If your database is very large, you can speed up the pseudonymization process by performing it in parallel with the option <code>--parallel</code>.  </p>
 <pre class="highlight"><code class="language-shell">$ docker run --rm -it -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:pseudonymize test-profile --parallel</code></pre>
+    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:pseudonymize test-profile --parallel</code></pre>
+<p>Parallel execution is not supported on SQLite. The CLI refuses <code>--parallel</code> there, and the Analyze GUI starts SQLite pseudonymization without parallel flags.</p>
 <p>It is not possible to say in general whether serial or parallel processing is faster. You have to try it out.<br>
 Parallel processing can be configured with 2 parameters:</p>
 <ul>
@@ -586,7 +587,7 @@ Parallel processing can be configured with 2 parameters:</p>
 <li><code>--items-per-process &lt;number&gt;</code>: How many rows to processes each parallel execution. Default: 5000</li>
 </ul>
 <pre class="highlight"><code class="language-shell">$ docker run --rm -it -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:pseudonymize test-profile --parallel --concurrency 10 --items-per-process  5000</code></pre>
+    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:pseudonymize test-profile --parallel --concurrency 10 --items-per-process  5000</code></pre>
               
             </div>
           </div><footer>

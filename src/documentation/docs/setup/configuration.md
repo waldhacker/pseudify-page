@@ -377,7 +377,7 @@ Then run pseudify like:
 
 ```shell
 $ docker run --rm -it --add-host=host.docker.internal:host-gateway -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:debug:table_schema
+    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:debug:table_schema
 ```
 
 #### pseudify is running using docker compose (`analyze setup`)
@@ -433,7 +433,7 @@ Then run pseudify like:
 
 ```shell
 $ docker run --rm -it --add-host=host.docker.internal:host-gateway -v "$(pwd)/userdata/":/opt/pseudify/userdata/ \
-    ghcr.io/waldhacker/pseudify-ai:2.0 pseudify:debug:table_schema
+    ghcr.io/waldhacker/pseudify-ai:2.1 pseudify:debug:table_schema
 ```
 
 #### pseudify is running using docker compose (`analyze setup`)
