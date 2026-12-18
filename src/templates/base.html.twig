@@ -4,13 +4,17 @@
     <meta charset="UTF-8">
     <meta name="robots" content="index,follow" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Pseudify is an open-source toolbox to analyze and pseudonymize databases. Developed by Ralf Zimmermann and funded twice via the Prototype Fund." />
     <meta property="og:locale" content="{{ locale.full }}" />
     <meta property="og:site_name" content="Pseudify" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.pseudify.me/" />
     <meta property="og:image" content="https://www.pseudify.me/assets/img/logo.png" />
     <meta property="og:title" content="Pseudify" />
+    <meta property="og:description" content="Pseudify is an open-source toolbox to analyze and pseudonymize databases. Developed by Ralf Zimmermann and funded twice via the Prototype Fund." />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Pseudify" />
+    <meta name="twitter:description" content="Pseudify is an open-source toolbox to analyze and pseudonymize databases. Developed by Ralf Zimmermann and funded twice via the Prototype Fund." />
     <meta name="apple-mobile-web-app-capable" content="no" />
     <meta name="compatible" content="IE=edge" />
     <meta http-equiv="last-modified" content="{{ last_modified }}">
@@ -25,51 +29,121 @@
     <link rel="mask-icon" href="/assets/icons/browser-icons/safari-pinned-tab-933x933.svg" color="#ffffff">
 
     <link rel="manifest" href="/site.webmanifest">
+    <link rel="alternate" type="text/plain" title="LLM orientation" href="/llms.txt" />
 
     <link rel="canonical" href="https://www.pseudify.me/"/>
 
     <script type="application/ld+json" id="ext-schema-jsonld">
       {
-        "@context": "https://schema.org/",
-        "@type": "WebPage",
-        "@id": "https://www.pseudify.me/#webpage",
-        "author": {
-          "@type": "Person"
-        },
-        "dateModified": "{{ last_modified }}",
-        "inLanguage": "{{ locale.json_ld }}",
-        "mainContentOfPage": {
-          "@type": "WebPageElement",
-          "cssSelector": "#main"
-        },
-        "name": "{{ block('title') }}",
-        "publisher": {
-          "@type": "Organization",
-          "@id": "https://www.pseudify.me/#organization",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "Deutschland",
-            "addressLocality": "Jena",
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://www.pseudify.me/#webpage",
+            "url": "https://www.pseudify.me/",
+            "name": "{{ block('title') }}",
+            "description": "Pseudify is an open-source toolbox to analyze and pseudonymize databases. Developed by Ralf Zimmermann and funded twice via the Prototype Fund.",
+            "dateModified": "{{ last_modified }}",
+            "inLanguage": "{{ locale.json_ld }}",
+            "isPartOf": { "@id": "https://www.pseudify.me/#website" },
+            "about": { "@id": "https://www.pseudify.me/#software" },
+            "author": { "@id": "https://waldhacker.dev/#ralf-zimmermann" },
+            "publisher": { "@id": "https://waldhacker.dev/#organization" },
+            "mainEntity": { "@id": "https://www.pseudify.me/#software" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.pseudify.me/#website",
+            "url": "https://www.pseudify.me/",
+            "name": "Pseudify",
+            "publisher": { "@id": "https://waldhacker.dev/#organization" },
+            "inLanguage": "{{ locale.json_ld }}"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://www.pseudify.me/#software",
+            "name": "Pseudify",
+            "alternateName": "Pseudify AI",
+            "url": "https://www.pseudify.me/",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Docker",
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "description": "Open-source toolbox to analyze and pseudonymize database data while preserving data integrity.",
+            "author": { "@id": "https://waldhacker.dev/#ralf-zimmermann" },
+            "creator": { "@id": "https://waldhacker.dev/#ralf-zimmermann" },
+            "sameAs": [
+              "https://www.prototypefund.de/projects/pseudify-pseudonymisierung-fuer-entwickler",
+              "https://www.prototypefund.de/projects/pseudify-2-0",
+              "https://github.com/waldhacker/pseudify-ai/"
+            ],
+            "funding": [
+              { "@id": "https://www.pseudify.me/#grant-pseudify-1" },
+              { "@id": "https://www.pseudify.me/#grant-pseudify-2" }
+            ],
+            "citation": { "@id": "https://www.pseudify.me/#citation-bt-20-6059" },
+            "mainEntityOfPage": "https://www.pseudify.me/docs/current/about/"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://waldhacker.dev/#ralf-zimmermann",
+            "name": "Ralf Zimmermann",
+            "url": "https://waldhacker.dev/",
+            "worksFor": { "@id": "https://waldhacker.dev/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://waldhacker.dev/#organization",
             "name": "waldhacker UG (haftungsbeschränkt)",
-            "postalCode":"07745",
-            "streetAddress":"Westbahnhofstr. 13"
+            "url": "https://waldhacker.dev/",
+            "email": "hello@waldhacker.dev",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Thomas-Mann-Straße 27",
+              "postalCode": "07743",
+              "addressLocality": "Jena",
+              "addressCountry": "DE"
+            }
           },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "customer service",
-            "email": "helloe@pseudify.me"
+          {
+            "@type": "Grant",
+            "@id": "https://www.pseudify.me/#grant-pseudify-1",
+            "name": "Pseudify – Pseudonymisierung für Entwickler",
+            "url": "https://www.prototypefund.de/projects/pseudify-pseudonymisierung-fuer-entwickler",
+            "fundedItem": { "@id": "https://www.pseudify.me/#software" },
+            "funder": {
+              "@type": "GovernmentOrganization",
+              "name": "Bundesministerium für Bildung und Forschung",
+              "alternateName": "BMFTR",
+              "url": "https://www.bmftr.bund.de/"
+            }
           },
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://www.pseudify.me/img/logo.png"
+          {
+            "@type": "Grant",
+            "@id": "https://www.pseudify.me/#grant-pseudify-2",
+            "name": "Pseudify 2.0",
+            "url": "https://www.prototypefund.de/projects/pseudify-2-0",
+            "fundedItem": { "@id": "https://www.pseudify.me/#software" },
+            "funder": {
+              "@type": "GovernmentOrganization",
+              "name": "Bundesministerium für Bildung und Forschung",
+              "alternateName": "BMFTR",
+              "url": "https://www.bmftr.bund.de/"
+            }
           },
-          "name": "Pseudify",
-          "sameAs": [
-            "https://github.com/waldhacker/pseudify-ai/"
-          ],
-          "url": "https://www.pseudify.me/"
-        },
-        "url":"https://www.pseudify.me/"
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://www.pseudify.me/#citation-bt-20-6059",
+            "name": "Bundestagsdrucksache 20/6059",
+            "url": "https://dserver.bundestag.de/btd/20/060/2006059.pdf",
+            "datePublished": "2023-03-14",
+            "description": "Annex 4 to question 30 lists the Software Sprint individual project Pseudify on PDF page 65.",
+            "publisher": {
+              "@type": "GovernmentOrganization",
+              "name": "Deutscher Bundestag"
+            },
+            "about": { "@id": "https://www.pseudify.me/#software" }
+          }
+        ]
       }
     </script>
 
